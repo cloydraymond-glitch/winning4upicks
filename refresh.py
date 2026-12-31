@@ -33,6 +33,11 @@ def write(page,data):
   text=re.sub(r"<!--form-start-->.*?<!--form-end-->",lambda m:"<!--form-start-->"+report+"<!--form-end-->",f.read_text(),flags=re.S)
   f.write_text(re.sub(pat,lambda m:m[0].split('>',1)[0]+'>'+body+'</script>',text))
 def merge(d,key,label,games,now):
+ # Keep scheduled events separate from the results used by the calculator.
+ future=d.setdefault('fixtures',{})
+ future[key]=[[g['commence_time'][:16],label,g['home_team'],g['away_team']]
+              for g in games if not g.get('completed') and g.get('home_team')
+              and g.get('away_team') and g.get('commence_time','')[:16]>now.strftime('%Y-%m-%dT%H:%M')]
  rows=d.setdefault('games',{})
  for g in games:
   if not g.get('completed') or not g.get('scores'):continue
