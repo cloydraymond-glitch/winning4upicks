@@ -1,5 +1,5 @@
 """Build public static pages from the GitHub archive without credentials or network calls."""
-import sys, daily_report
+import sys, daily_report, trends
 import re, json, hashlib, unicodedata, shutil, datetime
 from html import escape as e
 from pathlib import Path
@@ -27,7 +27,7 @@ def team(l,a):return path('profiles',l,a)
 def pair(l,a,b):return path('matchups',l,*sorted((a,b)))
 def link(url,name):return f'<a href="{url}">{e(name)}</a>'
 def nav(s):
-    return s.replace('<nav>','<nav><a href="/daily.html">Daily</a><a href="/matchups.html">Matchups</a>',1)
+    return s.replace('<nav>','<nav><a href="/daily.html">Daily</a><a href="/trends.html">Trends</a><a href="/matchups.html">Matchups</a>',1)
 def absolute(s):return re.sub('href="([a-z-]+[.]html)"',r'href="/\1"',s)
 def page(url,title,desc,body,trail,entities=(),index=True):
     if index:urls.add(base+url)
@@ -110,6 +110,7 @@ def build(k,data):
                 schedule[l,x].append((date,y));by[l,x]
     pairs=set(meetings)|set(fixtures)
     daily='<p class="lead">'+link('/daily.html#'+k,sport+' daily results and trends →')+'</p>'
+    daily+='<p class="lead">'+link(trends.route(k),sport+' statistics →')+'</p>'
     directory=[]
     def fixture(l,a,b,date):
         return line(date,link(pair(l,a,b),a+' vs '+b),date[11:]+' UTC')
@@ -136,6 +137,7 @@ def build(k,data):
             body+='<h2>Scheduled meetings</h2>'+''.join(fixture(l,a,b,date) for date,b in sorted(schedule[l,a])[:10])
         if games:body+='<h2>Recent results</h2>'+log(l,a)
         body+='<p class="lead">'+link('/'+k+'.html#match','Compare '+noun+' in '+sport)+'</p>'
+        if games:body+='<p class="lead">'+link(trends.route(k)+'#'+trends.anchor(l,a),'View splits and statistics →')+'</p>'
         body+=daily
         page(dest,f'{a} | {l} form and results',desc,body,trail,[('Person' if tennis else 'SportsTeam',a)],games>=2)
     recent=[]
@@ -184,14 +186,14 @@ def main():
     if out.exists():shutil.rmtree(out)
     out.mkdir()
     shutil.copytree('assets',out/'assets')
-    for name in ('robots.txt','analytics.js','match.js','compare.js','archive.css','daily.css'):
+    for name in ('robots.txt','analytics.js','match.js','compare.js','archive.css','daily.css','trends.css'):
         shutil.copyfile(name,out/name)
     for f in Path('.').glob('*.html'):
         text=f.read_text()
         es=f.stem in ['futbol-xg','tenis-superficies']
         k={'futbol-xg':'soccer','tenis-superficies':'tennis'}.get(f.stem,f.stem)
         if not es:text=nav(text).replace('</head>','<style>nav{flex-wrap:wrap}</style></head>')
-        if es:text=text.replace('<nav>','<nav><a href="/diario.html">Análisis diario</a>',1)
+        if es:text=text.replace('<nav>','<nav><a href="/diario.html">Análisis diario</a><a href="/tendencias.html">Tendencias</a>',1)
         if k in sports:
             daily_link=link(('/diario.html#' if es else '/daily.html#')+k,'Informe diario' if es else 'Daily form & results')
             text=text.replace('</h1>','</h1><p>'+daily_link+'</p>',1)
@@ -204,6 +206,16 @@ def main():
     body=heading('Winning4U / Research','Teams & matchups','Choose a sport to compare recent results, find head-to-head records and review scheduled opponents.')+'<div class="grid">'+cards+'</div><h2>How to read the archive</h2><p>Profiles cover the results collected for each competition, for up to two years. Recent form uses the latest five finals or fewer when the sample is small. Margin is the difference between scoring and conceding. Tennis uses wins and losses. Form includes the displayed matchup if already final, so it is not a pregame prediction.</p>'
     page(root,'Sports matchups, team records and player form','Compare team and player results, form and head-to-head records across eight sports categories.',body,[])
     for es in (False,True):daily_report.render(sys.modules[__name__],es)
+    for es in (False,True):
+        trends.render(sys.modules[__name__],es)
+        report=out/('diario.html' if es else 'daily.html')
+        text=report.read_text()
+        if es:text=text.replace('<nav>','<nav><a href="/tendencias.html">Tendencias</a>',1)
+        for k in sports:
+            lead='<article id="'+k+'">'
+            start=text.index('<div class="tools">',text.index(lead))+len('<div class="tools">')
+            text=text[:start]+link(trends.route(k,es),'Estadísticas' if es else 'Statistics')+text[start:]
+        report.write_text(text)
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000
     (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+e(url)+'</loc></url>' for url in sorted(urls))+'</urlset>')
