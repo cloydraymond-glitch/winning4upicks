@@ -6,6 +6,267 @@
 #analytics-choice div:first-child{max-width:68ch}#analytics-choice a,#analytics-settings{text-decoration:underline;color:#c1ff39}
 #analytics-choice button{background:#d4f496;color:#101614;font-weight:700;font-size:14px;padding:10px 14px}
 #analytics-settings{padding:6px 0;font-size:14px;background:transparent}
-</style><style>.story h1{font-size:clamp(42px,8vw,78px);overflow-wrap:anywhere}.scenario{margin:18px 0 25px}.scenario input{accent-color:var(--lime);margin:12px 0;padding:0}.scenario output{margin:0;font-size:16px}.rail{height:8px;background:#364248;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--lime)}.scenario:nth-child(2) .bar{background:#81d6fc}.story .box p{font-size:16px}.story .box{padding:20px}.story .flex{gap:10px}.story small{letter-spacing:1px}</style><script defer src="/compare.js"></script><style>@media(max-width:540px){nav{justify-content:flex-start;gap:9px 15px;flex-wrap:wrap}}</style></head>
+</style><style>.story h1{font-size:clamp(42px,8vw,78px);overflow-wrap:anywhere}.scenario{margin:18px 0 25px}.scenario input{accent-color:var(--lime);margin:12px 0;padding:0}.scenario output{margin:0;font-size:16px}.rail{height:8px;background:#364248;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--lime)}.scenario:nth-child(2) .bar{background:#81d6fc}.story .box p{font-size:16px}.story .box{padding:20px}.story .flex{gap:10px}.story small{letter-spacing:1px}</style><script defer src="/compare.js"></script><style>@media(max-width:540px){nav{justify-content:flex-start;gap:9px 15px;flex-wrap:wrap}}</style><style>.desk{border:1px solid #364247;border-radius:16px;background:#131c20;padding:clamp(12px,3vw,24px);margin:26px 0;scroll-margin:16px}.desk .row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.desk .row>* ,.desk select{border:1px solid #506064;border-radius:8px;background:#1c292e;color:white;padding:11px 13px;cursor:pointer;text-decoration:none;font:600 15px/1.4 Arial;max-width:100%}.desk select{margin-left:4px}.desk .row>*:hover,.desk button[aria-pressed=true]{color:#0b1013;background:var(--lime)}.desk p{font:14px/1.5 Arial;color:#c2cdd0;margin:10px 0}.desk iframe{display:block;max-width:100%;margin:auto}.desk template,.desk [hidden]{display:none}.desk summary{cursor:pointer;color:var(--lime)}</style></head>
 <body><aside id="analytics-choice" aria-label="Analytics preferences" hidden><div><b>Allow optional analytics?</b> Google Analytics uses cookies to measure visits, calculator use and clicks to CapperTek. The site works either way. <a href="/policies.html">Privacy details</a></div><div><button type="button" data-decline>Decline</button> <button type="button" data-allow>Allow analytics</button></div></aside><header><div><a class=brand href="/">Winning<em>4U</em> Picks</a><nav><a href="/scores.html">Marcadores (EN)</a><a href="research.html" >Research</a><a href="record.html" >Record</a><a href="tools.html" >Tools</a><a href="about.html" >About</a><a href="membership.html" class=btn >Access</a></nav></div></header>
-<main><section class=story><div class=flex><small>Winning4U Picks / Research</small><a href="futbol-xg.html">Español</a></div><h1>Expected goals (xG) in football</h1><p>What does 1.0 xG mean? Compare two shot patterns with the same total and see how the chance of a goal changes.</p><h2>What does xG measure?</h2><p>Expected goals (xG) estimates the likelihood that a shot becomes a goal based on similar attempts. Add the individual estimates to get a team total. A total of 1.0 means one goal on average across repeated versions of those chances. A team can still finish scoreless.</p><h2>Same xG, different chances</h2><p>Imagine ten shots worth 0.10 each. If the outcomes are independent, the chance of missing all ten is 0.90 raised to the tenth power, or 34.87%. That leaves 65.13% for at least one goal. With two chances worth 0.50 each, both miss 25% of the time. The probability of at least one goal rises to 75%.</p><h2>Try changing the shot count</h2><p>Both teams stay at 1.0 xG. Each shot within a team has the same chance. The bars show the probability of scoring at least once.</p><form id=experiment class=box data-sport="soccer"><div class=scenario><label for="A" class=flex>Team A <output></output></label><input id="A" type=range min="1" max="20" value="10"><div class=rail><div class=bar></div></div><strong></strong></div><div class=scenario><label for="B" class=flex>Team B <output></output></label><input id="B" type=range min="1" max="20" value="2"><div class=rail><div class=bar></div></div><strong></strong></div><div class=flex><span id=gap aria-live=polite></span><button type=reset class=btn>Reset</button></div></form><h2>Where the model breaks</h2><p>A saved shot creates a rebound. If the first shot goes in, that second opportunity disappears. Treating them as independent can distort the picture. Check linked attempts, penalties and the data provider before comparing matches. This experiment describes a fixed set of shots, not the probability of winning.</p><p>All examples use hypothetical data. Further reading · <a href="https://statsbomb.com/wp-content/uploads/2023/02/2022-JLeague-Report-v2-min.pdf#page=6">StatsBomb · J.League 2022 (PDF, p. 6)</a></p><a href="tennis.html">Tennis win rates by surface →</a></section></main><footer><div><div class=flex><b>Winning4U Picks · Ray Cloyd</b><div><a href="about.html">Our history</a><a href="support.html">Contact &amp; safety</a><a href="policies.html">Privacy &amp; terms</a></div></div><p>21+ · Sports commentary for entertainment. We accept no wagers. You can lose money. Past results do not guarantee future outcomes.</p></div><div><button type="button" id="analytics-settings">Analytics settings</button></div></footer></body></html>
+<main><section class=story><div class=flex><small>Winning4U Picks / Research</small><a href="futbol-xg.html">Español</a></div><h1>Expected goals (xG) in football</h1><div id=league class=desk><small>Game center / Choose a competition</small><div class=row><select aria-label="Competition"><option value="0">Premier League</option><option value="1">La Liga</option><option value="2">Serie A</option><option value="3">Bundesliga</option><option value="4">Ligue 1</option><option value="5">UEFA Champions League</option></select></div><p>Choose a report to load SportBusy and share your IP, browser details and page address. Select it again to close.</p><div data-group="0" ><div class=row><button type="button" aria-pressed="false" data-view="w0-0">Schedule</button><template id="w0-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3APremier+League&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w0-1">Standings</button><template id="w0-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=epl");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Injuries · RotoWire ↗</a></div><details><summary>Open reports on ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/eng.1">Schedule ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/eng.1">Standings ↗</a></div></details></div><div data-group="1" hidden><div class=row><button type="button" aria-pressed="false" data-view="w1-0">Schedule</button><template id="w1-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ALa+Liga&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w1-1">Standings</button><template id="w1-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=la-liga");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Injuries · RotoWire ↗</a></div><details><summary>Open reports on ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/esp.1">Schedule ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/esp.1">Standings ↗</a></div></details></div><div data-group="2" hidden><div class=row><button type="button" aria-pressed="false" data-view="w2-0">Schedule</button><template id="w2-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ASerie+A&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w2-1">Standings</button><template id="w2-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=serie-a");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Injuries · RotoWire ↗</a></div><details><summary>Open reports on ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/ita.1">Schedule ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/ita.1">Standings ↗</a></div></details></div><div data-group="3" hidden><div class=row><button type="button" aria-pressed="false" data-view="w3-0">Schedule</button><template id="w3-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ABundesliga&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w3-1">Standings</button><template id="w3-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=bundesliga");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Injuries · RotoWire ↗</a></div><details><summary>Open reports on ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/ger.1">Schedule ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/ger.1">Standings ↗</a></div></details></div><div data-group="4" hidden><div class=row><button type="button" aria-pressed="false" data-view="w4-0">Schedule</button><template id="w4-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ALigue+1&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w4-1">Standings</button><template id="w4-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=ligue-1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Injuries · RotoWire ↗</a></div><details><summary>Open reports on ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/fra.1">Schedule ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/fra.1">Standings ↗</a></div></details></div><div data-group="5" hidden><div class=row><button type="button" aria-pressed="false" data-view="w5-0">Schedule</button><template id="w5-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3AUEFA+Champions+League&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w5-1">Standings</button><template id="w5-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=ucl");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Injuries · RotoWire ↗</a></div><details><summary>Open reports on ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/uefa.champions">Schedule ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/uefa.champions">Standings ↗</a></div></details></div><div class=out></div><p>↗ Opens an external source. Coverage varies and updates may be delayed. Confirm player status with the team or event organizer.</p></div><script>
+(()=>{const d=document.querySelector('.desk'),out=d.querySelector('.out'),sel=d.querySelector('select');
+function clear(){out.replaceChildren();d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+if(sel)sel.onchange=()=>{clear();d.querySelectorAll('[data-group]').forEach(x=>x.hidden=x.dataset.group!==sel.value)};
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const close=b.getAttribute('aria-pressed')==='true';clear();if(close)return;
+ if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+ b.setAttribute('aria-pressed','true');out.replaceChildren(document.importNode(document.getElementById(b.dataset.view).content,true))
+});
+})();</script><p>What does 1.0 xG mean? Compare two shot patterns with the same total and see how the chance of a goal changes.</p><h2>What does xG measure?</h2><p>Expected goals (xG) estimates the likelihood that a shot becomes a goal based on similar attempts. Add the individual estimates to get a team total. A total of 1.0 means one goal on average across repeated versions of those chances. A team can still finish scoreless.</p><h2>Same xG, different chances</h2><p>Imagine ten shots worth 0.10 each. If the outcomes are independent, the chance of missing all ten is 0.90 raised to the tenth power, or 34.87%. That leaves 65.13% for at least one goal. With two chances worth 0.50 each, both miss 25% of the time. The probability of at least one goal rises to 75%.</p><h2>Try changing the shot count</h2><p>Both teams stay at 1.0 xG. Each shot within a team has the same chance. The bars show the probability of scoring at least once.</p><form id=experiment class=box data-sport="soccer"><div class=scenario><label for="A" class=flex>Team A <output></output></label><input id="A" type=range min="1" max="20" value="10"><div class=rail><div class=bar></div></div><strong></strong></div><div class=scenario><label for="B" class=flex>Team B <output></output></label><input id="B" type=range min="1" max="20" value="2"><div class=rail><div class=bar></div></div><strong></strong></div><div class=flex><span id=gap aria-live=polite></span><button type=reset class=btn>Reset</button></div></form><h2>Where the model breaks</h2><p>A saved shot creates a rebound. If the first shot goes in, that second opportunity disappears. Treating them as independent can distort the picture. Check linked attempts, penalties and the data provider before comparing matches. This experiment describes a fixed set of shots, not the probability of winning.</p><p>All examples use hypothetical data. Further reading · <a href="https://statsbomb.com/wp-content/uploads/2023/02/2022-JLeague-Report-v2-min.pdf#page=6">StatsBomb · J.League 2022 (PDF, p. 6)</a></p><a href="tennis.html">Tennis win rates by surface →</a></section></main><footer><div><div class=flex><b>Winning4U Picks · Ray Cloyd</b><div><a href="about.html">Our history</a><a href="support.html">Contact &amp; safety</a><a href="policies.html">Privacy &amp; terms</a></div></div><p>21+ · Sports commentary for entertainment. We accept no wagers. You can lose money. Past results do not guarantee future outcomes.</p></div><div><button type="button" id="analytics-settings">Analytics settings</button></div></footer></body></html>

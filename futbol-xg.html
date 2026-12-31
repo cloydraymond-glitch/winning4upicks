@@ -6,6 +6,267 @@
 #analytics-choice div:first-child{max-width:68ch}#analytics-choice a,#analytics-settings{text-decoration:underline;color:#c1ff39}
 #analytics-choice button{background:#d4f496;color:#101614;font-weight:700;font-size:14px;padding:10px 14px}
 #analytics-settings{padding:6px 0;font-size:14px;background:transparent}
-</style><style>.story h1{font-size:clamp(42px,8vw,78px);overflow-wrap:anywhere}.scenario{margin:18px 0 25px}.scenario input{accent-color:var(--lime);margin:12px 0;padding:0}.scenario output{margin:0;font-size:16px}.rail{height:8px;background:#364248;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--lime)}.scenario:nth-child(2) .bar{background:#81d6fc}.story .box p{font-size:16px}.story .box{padding:20px}.story .flex{gap:10px}.story small{letter-spacing:1px}</style><script defer src="/compare.js"></script><style>.story h1{font-size:clamp(42px,8vw,78px);overflow-wrap:anywhere}.scenario{margin:18px 0 25px}.scenario input{accent-color:var(--lime);margin:12px 0;padding:0}.scenario output{margin:0;font-size:16px}.rail{height:8px;background:#364248;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--lime)}.scenario:nth-child(2) .bar{background:#81d6fc}.story .box p{font-size:16px}.story .box{padding:20px}.story .flex{gap:10px}.story small{letter-spacing:1px}</style><script defer src="/compare.js"></script><style>@media(max-width:540px){nav{justify-content:flex-start;gap:9px 15px;flex-wrap:wrap}}</style></head>
+</style><style>.story h1{font-size:clamp(42px,8vw,78px);overflow-wrap:anywhere}.scenario{margin:18px 0 25px}.scenario input{accent-color:var(--lime);margin:12px 0;padding:0}.scenario output{margin:0;font-size:16px}.rail{height:8px;background:#364248;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--lime)}.scenario:nth-child(2) .bar{background:#81d6fc}.story .box p{font-size:16px}.story .box{padding:20px}.story .flex{gap:10px}.story small{letter-spacing:1px}</style><script defer src="/compare.js"></script><style>.story h1{font-size:clamp(42px,8vw,78px);overflow-wrap:anywhere}.scenario{margin:18px 0 25px}.scenario input{accent-color:var(--lime);margin:12px 0;padding:0}.scenario output{margin:0;font-size:16px}.rail{height:8px;background:#364248;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--lime)}.scenario:nth-child(2) .bar{background:#81d6fc}.story .box p{font-size:16px}.story .box{padding:20px}.story .flex{gap:10px}.story small{letter-spacing:1px}</style><script defer src="/compare.js"></script><style>@media(max-width:540px){nav{justify-content:flex-start;gap:9px 15px;flex-wrap:wrap}}</style><style>.desk{border:1px solid #364247;border-radius:16px;background:#131c20;padding:clamp(12px,3vw,24px);margin:26px 0;scroll-margin:16px}.desk .row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.desk .row>* ,.desk select{border:1px solid #506064;border-radius:8px;background:#1c292e;color:white;padding:11px 13px;cursor:pointer;text-decoration:none;font:600 15px/1.4 Arial;max-width:100%}.desk select{margin-left:4px}.desk .row>*:hover,.desk button[aria-pressed=true]{color:#0b1013;background:var(--lime)}.desk p{font:14px/1.5 Arial;color:#c2cdd0;margin:10px 0}.desk iframe{display:block;max-width:100%;margin:auto}.desk template,.desk [hidden]{display:none}.desk summary{cursor:pointer;color:var(--lime)}</style></head>
 <body><aside id="analytics-choice" aria-label="Preferencias de analítica" hidden><div><b>¿Permitir la analítica opcional?</b> Google Analytics usa cookies para medir visitas, uso de calculadoras y clics en CapperTek. Puedes navegar sin aceptarlas. <a href="/policies.html">Privacidad (EN)</a></div><div><button type="button" data-decline>Rechazar</button> <button type="button" data-allow>Aceptar</button></div></aside><header><div><a class=brand href="/">Winning<em>4U</em> Picks</a><nav><a href="/scores.html">Marcadores (EN)</a><a href="futbol-xg.html">Fútbol</a><a href="tenis-superficies.html">Tenis</a><a href="research.html">Research (EN)</a></nav></div></header>
-<main><section class=story><div class=flex><small>Winning4U Picks / Análisis</small><a href="soccer.html">English</a></div><h1>Goles esperados (xG) en el fútbol</h1><p>¿Qué significa sumar 1,0 xG? Compara dos series de tiros y observa cómo cambia la probabilidad de marcar.</p><h2>¿Qué mide el xG?</h2><p>Los goles esperados (xG) estiman la probabilidad de que un tiro termine en gol a partir de ocasiones similares. La suma de esas probabilidades da el total del equipo. Un valor de 1,0 indica un gol de media si se repiten esas ocasiones muchas veces. El equipo puede terminar el partido sin marcar.</p><h2>Mismo xG, distintas ocasiones</h2><p>Imagina diez tiros de 0,10 xG cada uno. Si son independientes, la probabilidad de fallar los diez es 0,90 elevado a diez, un 34,87 %. Queda un 65,13 % de probabilidad de marcar al menos un gol. Con dos ocasiones de 0,50 xG, la probabilidad de fallar ambas es del 25 %. La de marcar al menos una vez sube al 75 %.</p><h2>Cambia el número de tiros</h2><p>Ambos equipos suman 1,0 xG. Los tiros de cada equipo tienen la misma probabilidad. Las barras indican la probabilidad de marcar al menos una vez.</p><form id=experiment class=box data-sport="soccer"><div class=scenario><label for="A" class=flex>Equipo A <output></output></label><input id="A" type=range min="1" max="20" value="10"><div class=rail><div class=bar></div></div><strong></strong></div><div class=scenario><label for="B" class=flex>Equipo B <output></output></label><input id="B" type=range min="1" max="20" value="2"><div class=rail><div class=bar></div></div><strong></strong></div><div class=flex><span id=gap aria-live=polite></span><button type=reset class=btn>Restablecer</button></div></form><h2>Límites del modelo</h2><p>Si el portero rechaza el balón, puede haber un segundo tiro. Si el primero entra, ese segundo tiro desaparece. Revisa los rebotes, los penaltis y la fuente de los datos. El ejemplo describe una serie fija de tiros y no estima quién ganará el partido.</p><p>Los datos son hipotéticos. Más información en inglés · <a href="https://statsbomb.com/wp-content/uploads/2023/02/2022-JLeague-Report-v2-min.pdf#page=6">StatsBomb · J.League 2022 (PDF, p. 6)</a></p><a href="tenis-superficies.html">Victorias en tenis por superficie →</a></section></main><footer><div><div class=flex><b>Winning4U Picks · Ray Cloyd</b><div><a href="about.html">Historia (EN)</a><a href="support.html">Contacto (EN)</a><a href="policies.html">Privacidad (EN)</a></div></div><p>21+ · Contenido deportivo de entretenimiento. No aceptamos apuestas. Puedes perder dinero. Los resultados pasados no garantizan resultados futuros.</p></div><div><button type="button" id="analytics-settings">Preferencias de analítica</button></div></footer></body></html>
+<main><section class=story><div class=flex><small>Winning4U Picks / Análisis</small><a href="soccer.html">English</a></div><h1>Goles esperados (xG) en el fútbol</h1><div id=league class=desk><small>Centro deportivo / Elige una competición</small><div class=row><select aria-label="Competición"><option value="0">Premier League</option><option value="1">La Liga</option><option value="2">Serie A</option><option value="3">Bundesliga</option><option value="4">Ligue 1</option><option value="5">UEFA Champions League</option></select></div><p>Al abrir SportBusy compartes tu IP, navegador y dirección de página. Pulsa de nuevo para cerrar.</p><div data-group="0" ><div class=row><button type="button" aria-pressed="false" data-view="w0-0">Calendario</button><template id="w0-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3APremier+League&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w0-1">Clasificación</button><template id="w0-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=epl");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Lesiones · RotoWire ↗</a></div><details><summary>Ver informes en ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/eng.1">Calendario ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/eng.1">Clasificación ↗</a></div></details></div><div data-group="1" hidden><div class=row><button type="button" aria-pressed="false" data-view="w1-0">Calendario</button><template id="w1-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ALa+Liga&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w1-1">Clasificación</button><template id="w1-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=la-liga");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Lesiones · RotoWire ↗</a></div><details><summary>Ver informes en ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/esp.1">Calendario ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/esp.1">Clasificación ↗</a></div></details></div><div data-group="2" hidden><div class=row><button type="button" aria-pressed="false" data-view="w2-0">Calendario</button><template id="w2-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ASerie+A&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w2-1">Clasificación</button><template id="w2-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=serie-a");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Lesiones · RotoWire ↗</a></div><details><summary>Ver informes en ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/ita.1">Calendario ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/ita.1">Clasificación ↗</a></div></details></div><div data-group="3" hidden><div class=row><button type="button" aria-pressed="false" data-view="w3-0">Calendario</button><template id="w3-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ABundesliga&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w3-1">Clasificación</button><template id="w3-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=bundesliga");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Lesiones · RotoWire ↗</a></div><details><summary>Ver informes en ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/ger.1">Calendario ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/ger.1">Clasificación ↗</a></div></details></div><div data-group="4" hidden><div class=row><button type="button" aria-pressed="false" data-view="w4-0">Calendario</button><template id="w4-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3ALigue+1&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w4-1">Clasificación</button><template id="w4-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=ligue-1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Lesiones · RotoWire ↗</a></div><details><summary>Ver informes en ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/fra.1">Calendario ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/fra.1">Clasificación ↗</a></div></details></div><div data-group="5" hidden><div class=row><button type="button" aria-pressed="false" data-view="w5-0">Calendario</button><template id="w5-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=soccer%3AUEFA+Champions+League&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><button type="button" aria-pressed="false" data-view="w5-1">Clasificación</button><template id="w5-1"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Standings Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed/standings?league=ucl");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.rotowire.com/soccer/injury-report.php" target="_blank" rel="noopener noreferrer">Lesiones · RotoWire ↗</a></div><details><summary>Ver informes en ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/schedule/_/league/uefa.champions">Calendario ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/soccer/standings/_/league/uefa.champions">Clasificación ↗</a></div></details></div><div class=out></div><p>↗ Abre una fuente externa. La cobertura varía y puede haber demoras. Confirma las bajas con el equipo u organizador.</p></div><script>
+(()=>{const d=document.querySelector('.desk'),out=d.querySelector('.out'),sel=d.querySelector('select');
+function clear(){out.replaceChildren();d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+if(sel)sel.onchange=()=>{clear();d.querySelectorAll('[data-group]').forEach(x=>x.hidden=x.dataset.group!==sel.value)};
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const close=b.getAttribute('aria-pressed')==='true';clear();if(close)return;
+ if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+ b.setAttribute('aria-pressed','true');out.replaceChildren(document.importNode(document.getElementById(b.dataset.view).content,true))
+});
+})();</script><p>¿Qué significa sumar 1,0 xG? Compara dos series de tiros y observa cómo cambia la probabilidad de marcar.</p><h2>¿Qué mide el xG?</h2><p>Los goles esperados (xG) estiman la probabilidad de que un tiro termine en gol a partir de ocasiones similares. La suma de esas probabilidades da el total del equipo. Un valor de 1,0 indica un gol de media si se repiten esas ocasiones muchas veces. El equipo puede terminar el partido sin marcar.</p><h2>Mismo xG, distintas ocasiones</h2><p>Imagina diez tiros de 0,10 xG cada uno. Si son independientes, la probabilidad de fallar los diez es 0,90 elevado a diez, un 34,87 %. Queda un 65,13 % de probabilidad de marcar al menos un gol. Con dos ocasiones de 0,50 xG, la probabilidad de fallar ambas es del 25 %. La de marcar al menos una vez sube al 75 %.</p><h2>Cambia el número de tiros</h2><p>Ambos equipos suman 1,0 xG. Los tiros de cada equipo tienen la misma probabilidad. Las barras indican la probabilidad de marcar al menos una vez.</p><form id=experiment class=box data-sport="soccer"><div class=scenario><label for="A" class=flex>Equipo A <output></output></label><input id="A" type=range min="1" max="20" value="10"><div class=rail><div class=bar></div></div><strong></strong></div><div class=scenario><label for="B" class=flex>Equipo B <output></output></label><input id="B" type=range min="1" max="20" value="2"><div class=rail><div class=bar></div></div><strong></strong></div><div class=flex><span id=gap aria-live=polite></span><button type=reset class=btn>Restablecer</button></div></form><h2>Límites del modelo</h2><p>Si el portero rechaza el balón, puede haber un segundo tiro. Si el primero entra, ese segundo tiro desaparece. Revisa los rebotes, los penaltis y la fuente de los datos. El ejemplo describe una serie fija de tiros y no estima quién ganará el partido.</p><p>Los datos son hipotéticos. Más información en inglés · <a href="https://statsbomb.com/wp-content/uploads/2023/02/2022-JLeague-Report-v2-min.pdf#page=6">StatsBomb · J.League 2022 (PDF, p. 6)</a></p><a href="tenis-superficies.html">Victorias en tenis por superficie →</a></section></main><footer><div><div class=flex><b>Winning4U Picks · Ray Cloyd</b><div><a href="about.html">Historia (EN)</a><a href="support.html">Contacto (EN)</a><a href="policies.html">Privacidad (EN)</a></div></div><p>21+ · Contenido deportivo de entretenimiento. No aceptamos apuestas. Puedes perder dinero. Los resultados pasados no garantizan resultados futuros.</p></div><div><button type="button" id="analytics-settings">Preferencias de analítica</button></div></footer></body></html>

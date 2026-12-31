@@ -8,6 +8,36 @@
 #analytics-choice div:first-child{max-width:68ch}#analytics-choice a,#analytics-settings{text-decoration:underline;color:#c1ff39}
 #analytics-choice button{background:#d4f496;color:#101614;font-weight:700;font-size:14px;padding:10px 14px}
 #analytics-settings{padding:6px 0;font-size:14px;background:transparent}
-</style><style>@media(max-width:540px){nav{justify-content:flex-start;gap:9px 15px;flex-wrap:wrap}}</style></head>
+</style><style>@media(max-width:540px){nav{justify-content:flex-start;gap:9px 15px;flex-wrap:wrap}}</style><style>.desk{border:1px solid #364247;border-radius:16px;background:#131c20;padding:clamp(12px,3vw,24px);margin:26px 0;scroll-margin:16px}.desk .row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.desk .row>* ,.desk select{border:1px solid #506064;border-radius:8px;background:#1c292e;color:white;padding:11px 13px;cursor:pointer;text-decoration:none;font:600 15px/1.4 Arial;max-width:100%}.desk select{margin-left:4px}.desk .row>*:hover,.desk button[aria-pressed=true]{color:#0b1013;background:var(--lime)}.desk p{font:14px/1.5 Arial;color:#c2cdd0;margin:10px 0}.desk iframe{display:block;max-width:100%;margin:auto}.desk template,.desk [hidden]{display:none}.desk summary{cursor:pointer;color:var(--lime)}</style></head>
 <body><aside id="analytics-choice" aria-label="Analytics preferences" hidden><div><b>Allow optional analytics?</b> Google Analytics uses cookies to measure visits, calculator use and clicks to CapperTek. The site works either way. <a href="/policies.html">Privacy details</a></div><div><button type="button" data-decline>Decline</button> <button type="button" data-allow>Allow analytics</button></div></aside><header><div><a class=brand href="/">Winning<em>4U</em> Picks</a><nav><a href="/scores.html">Scores</a><a href="research.html" >Research</a><a href="record.html" >Record</a><a href="tools.html" >Tools</a><a href="about.html" >About</a><a href="membership.html" class=btn >Access</a></nav></div></header>
-<main><section class=story><small>College football / NCAAF</small><h1>Why yards per game can mislead</h1><p>A team with 420 yards on 84 plays averages five yards per play. Another with 360 yards on 60 plays averages six.</p><h2>Reading the numbers</h2><p>Volume depends on tempo and how often a defense gets off the field. Separate rushing and passing plays and specify how sacks enter the totals before comparing data providers.</p><h2>What to check next</h2><p>Check the opponent mix. A September average against several weaker defenses can look very different after conference play.</p><p class=tag>Illustrative example · No current selections or live data.</p><a href="research.html">← All sports research</a></section></main><footer><div><div class=flex><b>Winning4U Picks · Ray Cloyd</b><div><a href="about.html">Our history</a><a href="support.html">Contact &amp; safety</a><a href="policies.html">Privacy &amp; terms</a></div></div><p>21+ · Sports commentary for entertainment. We accept no wagers. You can lose money. Past results do not guarantee future outcomes.</p></div><div><button type="button" id="analytics-settings">Analytics settings</button></div></footer></body></html>
+<main><section class=story><small>College football / NCAAF</small><h1>Why yards per game can mislead</h1><div id=league class=desk><small>Game center / College football · FBS</small><p>Choose a report to load SportBusy and share your IP, browser details and page address. Select it again to close.</p><div data-group="0" ><div class=row><button type="button" aria-pressed="false" data-view="w0-0">Schedule</button><template id="w0-0"><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy League Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed?league=cfb-fbs&hideEvents=1");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template><a href="https://www.espn.com/college-football/standings" target="_blank" rel="noopener noreferrer">Standings · ESPN ↗</a><a href="https://www.covers.com/sport/football/ncaaf/injuries" target="_blank" rel="noopener noreferrer">Injuries · Covers ↗</a></div><details><summary>Open reports on ESPN</summary><div class=row><a target="_blank" rel="noopener noreferrer" href="https://www.espn.com/college-football/schedule">Schedule ↗</a></div></details></div><div class=out></div><p>↗ Opens an external source. Coverage varies and updates may be delayed. Confirm player status with the team or event organizer.</p></div><script>
+(()=>{const d=document.querySelector('.desk'),out=d.querySelector('.out'),sel=d.querySelector('select');
+function clear(){out.replaceChildren();d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+if(sel)sel.onchange=()=>{clear();d.querySelectorAll('[data-group]').forEach(x=>x.hidden=x.dataset.group!==sel.value)};
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const close=b.getAttribute('aria-pressed')==='true';clear();if(close)return;
+ if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+ b.setAttribute('aria-pressed','true');out.replaceChildren(document.importNode(document.getElementById(b.dataset.view).content,true))
+});
+})();</script><p>A team with 420 yards on 84 plays averages five yards per play. Another with 360 yards on 60 plays averages six.</p><h2>Reading the numbers</h2><p>Volume depends on tempo and how often a defense gets off the field. Separate rushing and passing plays and specify how sacks enter the totals before comparing data providers.</p><h2>What to check next</h2><p>Check the opponent mix. A September average against several weaker defenses can look very different after conference play.</p><p class=tag>Illustrative example · Figures in this article are hypothetical.</p><a href="research.html">← All sports research</a></section></main><footer><div><div class=flex><b>Winning4U Picks · Ray Cloyd</b><div><a href="about.html">Our history</a><a href="support.html">Contact &amp; safety</a><a href="policies.html">Privacy &amp; terms</a></div></div><p>21+ · Sports commentary for entertainment. We accept no wagers. You can lose money. Past results do not guarantee future outcomes.</p></div><div><button type="button" id="analytics-settings">Analytics settings</button></div></footer></body></html>
