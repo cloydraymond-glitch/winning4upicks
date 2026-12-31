@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live sports scores and schedules | Winning4U Picks</title><meta name="description" content="Check the multi-sport calendar for upcoming games, scores in progress and results. Coverage and timing depend on SportBusy."><link rel="canonical" href="https://www.winning4upicks.com/scores.html"><meta property="og:url" content="https://www.winning4upicks.com/scores.html"><meta property="og:title" content="Live sports scores and schedules"><meta property="og:description" content="Check the multi-sport calendar for upcoming games, scores in progress and results. Coverage and timing depend on SportBusy."><meta property="og:type" content="website"><link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Live sports scores and schedules", "description": "Check the multi-sport calendar for upcoming games, scores in progress and results. Coverage and timing depend on SportBusy.", "url": "https://www.winning4upicks.com/scores.html"}</script><script defer src="/analytics.js"></script>
+<style>
+#analytics-choice{background:#18232a;color:white;padding:16px 5%;border-bottom:1px solid #52616a;font-size:15px}
+#analytics-choice:not([hidden]){display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#analytics-choice div:first-child{max-width:68ch}#analytics-choice a,#analytics-settings{text-decoration:underline;color:#c1ff39}
+#analytics-choice button{background:#d4f496;color:#101614;font-weight:700;font-size:14px;padding:10px 14px}
+#analytics-settings{padding:6px 0;font-size:14px;background:transparent}
+</style><style>@media(max-width:540px){nav{justify-content:flex-start;gap:9px 15px;flex-wrap:wrap}}</style></head>
+<body><aside id="analytics-choice" aria-label="Analytics preferences" hidden><div><b>Allow optional analytics?</b> Google Analytics uses cookies to measure visits, calculator use and clicks to CapperTek. The site works either way. <a href="/policies.html">Privacy details</a></div><div><button type="button" data-decline>Decline</button> <button type="button" data-allow>Allow analytics</button></div></aside><header><div><a class=brand href="/">Winning<em>4U</em> Picks</a><nav><a href="/scores.html" aria-current="page">Scores</a><a href="research.html" >Research</a><a href="record.html" >Record</a><a href="tools.html" >Tools</a><a href="about.html" >About</a><a href="membership.html" class=btn >Access</a></nav></div></header>
+<main><section class="split"><div><small>Winning4U / Game center</small><h1>Live scores.<br><em>Game times.</em></h1><p>Follow games across sports in one calendar. Filter by league or switch between today’s games and upcoming events. Scores may be delayed and coverage varies by league.</p><p>Looking for Ray’s selections? <a class=accent href="record.html">See the monitored record →</a></p></div>
+<div class=box id=board><small>Sports calendar / SportBusy</small><h2>Scoreboard</h2><p>Loading this external calendar shares your IP, browser details and page address with SportBusy. Its <a class=accent href="https://www.sportbusy.com/privacy">privacy policy</a> applies.</p><br><button class=btn id=openboard>Load scoreboard →</button><noscript><p>Enable JavaScript or use the direct link below.</p></noscript></div></section>
+<p>Missing a game? <a class=accent href="https://www.sportbusy.com/" target="_blank" rel="noopener noreferrer">Open SportBusy ↗</a></p>
+<section><small>After the game</small><h2>Read the numbers</h2><div class=tiles><a class=box href="nba.html"><small>Basketball</small><h3>Pace and efficiency</h3><p>How a team can score more points while producing less per possession.</p></a><a class=box href="soccer.html"><small>Football</small><h3>Expected goals</h3><p>Compare the chances behind two identical totals.</p></a><a class=box href="tennis.html"><small>Tennis</small><h3>Surface splits</h3><p>See how a schedule can change a season record.</p></a></div></section></main>
+<template id=widget><iframe
+  id="sportbusy-embed"
+  width=380
+  height="500"
+  style="border:none;border-radius:12px;overflow:hidden"
+  loading="lazy"
+  title="SportBusy Calendar Widget"
+></iframe>
+<script>
+(function(){
+  var f=document.getElementById("sportbusy-embed");
+  if(!f||f.dataset.sbReady)return;
+  f.dataset.sbReady="1";
+  try{
+    var u=new URL("https://www.sportbusy.com/embed");
+    u.searchParams.set("sb_parent",location.href);
+    if(f.dataset.filter) u.searchParams.set("filter", f.dataset.filter);
+    if(f.dataset.status) u.searchParams.set("status", f.dataset.status);
+    f.src=u.toString();
+  }catch(e){}
+})();
+</script></template>
+<style>#board{min-width:0}#board.loaded{background:transparent;padding:0;border:0;text-align:center}#board iframe{max-width:100%}#board h2{font-size:clamp(32px,4vw,48px)}</style>
+<script>
+document.getElementById('openboard').onclick=()=>{
+ if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+ const b=document.getElementById('board');
+ b.classList.add('loaded');
+ b.replaceChildren(document.importNode(document.getElementById('widget').content,true));
+ if(window.gtag)window.gtag('event','scoreboard_open');
+};
+</script><footer><div><div class=flex><b>Winning4U Picks · Ray Cloyd</b><div><a href="about.html">Our history</a><a href="support.html">Contact &amp; safety</a><a href="policies.html">Privacy &amp; terms</a></div></div><p>21+ · Sports commentary for entertainment. We accept no wagers. You can lose money. Past results do not guarantee future outcomes.</p></div><div><button type="button" id="analytics-settings">Analytics settings</button></div></footer></body></html>
