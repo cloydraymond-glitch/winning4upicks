@@ -1,0 +1,25 @@
+#power{max-width:1180px;padding:30px 0;overflow-wrap:anywhere}
+#power .pnav,#power .buttons,#power .counts,#power .filters{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+#power .pnav{justify-content:space-between;font-size:15px;margin-bottom:35px}
+#power .pnav a,#power tbody a:hover{color:var(--lime);text-decoration:underline}
+#power .buttons a{font-size:15px;border:1px solid #48605f;border-radius:24px;padding:9px 15px}
+#power .buttons a:hover{border-color:var(--lime)}
+#power section{margin-top:28px;border-top:1px solid #344147;border-bottom:none;padding:28px 0 0}
+#power .counts span{display:flex;gap:10px;align-items:center;background:#172529;padding:8px 13px;border-radius:8px;color:#bfd1d2;font-size:14px}
+#power .counts b{font:30px B,sans-serif;color:var(--lime)}
+#power .board{padding:20px;background:linear-gradient(110deg,#132225,#10171b);border-radius:16px;border:1px solid #364447;margin:14px 0 28px;min-width:0}
+#power .filters{align-items:end}#power .filters label{display:block;flex:1 1 140px;max-width:280px;font:14px Arial;color:#cddadb}
+#power select,#power input{margin-top:6px;display:block;color:#fff;background:#101a1e;border:1px solid #567077;border-radius:8px;padding:9px}
+#power output{padding:8px;color:var(--lime)}
+#power .scroll{overflow:auto;border-radius:9px}
+#power table{border-collapse:collapse;width:100%;font:15px/1.35 Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+#power caption{padding:0 0 10px;text-align:left;font-size:14px;color:#b9c8c9}
+#power th,#power td{padding:13px 10px;border-bottom:1px solid #304146;text-align:right}
+#power thead{background:#263639;color:white}
+#power tr>*:nth-child(2){text-align:left;min-width:125px;max-width:225px;white-space:normal;position:sticky;left:0;background:#18282b}
+#power .active,#power tbody td:first-child{color:var(--lime);font-weight:bold}
+#power tbody tr:hover{background:#233434}
+#power #formula p{max-width:82ch}#power .lead{max-width:74ch}
+nav a[href="/matchups.html"]{color:inherit}nav a[href="/power-rankings.html"],nav a[href="/clasificaciones.html"],nav a:hover{color:var(--lime)}
+@media(max-width:620px){#power .board{padding:12px}#power table{font-size:14px}#power th,#power td{padding:10px 7px}#power tr>*:nth-child(2){min-width:114px;max-width:130px}#power .counts{gap:6px}#power .counts span{padding:7px;font-size:12px;gap:6px}#power .counts b{font-size:24px}#power .filters label{max-width:100%;flex-basis:110px}#power .buttons{gap:6px}#power .buttons a{padding:8px 10px;font-size:14px}}
+#power .hint{font-size:13px;color:#b6cacc;margin:0 0 8px}#power .filters{gap:8px;margin-bottom:10px}#power .filters output{font-size:14px;padding:5px}
