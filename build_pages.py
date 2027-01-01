@@ -233,9 +233,12 @@ def main():
         report.write_text(text)
     import board
     for es in (False,True):board.render(sys.modules[__name__],es)
+    import education
+    education.render(sys.modules[__name__])
     for f in out.rglob('*.html'):
         source=f.read_text()
         anchor='<a href="/cuotas.html">Cuotas</a>' if 'lang="es"' in source else '<a href="/odds.html">Odds</a>'
+        anchor += '<a href="/aprender.html">Aprender</a>' if 'lang="es"' in source else '<a href="/learn.html">Learn</a>'
         f.write_text(source.replace('<nav>','<nav>'+anchor,1))
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000
