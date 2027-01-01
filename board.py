@@ -9,6 +9,8 @@ def read():
     return json.loads(cache.read_text()) if cache.exists() else {}
 
 def collect(state,store,tasks,now,get,available,errors):
+    import history
+    history.capture(state,now)
     checks=state.setdefault('checked',{})
     events=state.setdefault('events',{})
     stamp=now.strftime('%Y-%m-%dT%H:%M')
@@ -50,6 +52,7 @@ def collect(state,store,tasks,now,get,available,errors):
             print(k,len(fresh),'odds events')
         except Exception:errors.append(k+' odds')
     state['events']={i:v for i,v in events.items() if v['start']>stamp}
+    history.capture(state,now)
     state['day']=stamp[:10]
     cache.write_text(json.dumps(state,ensure_ascii=True).replace('<',r'\u003c'))
 

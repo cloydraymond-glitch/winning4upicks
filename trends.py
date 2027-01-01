@@ -4,7 +4,7 @@ from datetime import date,timedelta
 from statistics import mean,pstdev
 from html import escape as esc
 from pathlib import Path
-import hashlib,json
+import hashlib,json,board,history as research
 
 def route(key='',es=False):
     return ('/tendencias' if es else '/trends')+('-'+key if key else '')+'.html'
@@ -18,13 +18,14 @@ def season(label,stamp):
     start=y-int(m<7)
     return f'{start}/{str(start+1)[-2:]}'
 
-def collect(rows):
+def collect(rows,lines=None):
     teams=defaultdict(list)
-    for stamp,label,a,b,d,total in sorted(rows):
+    for source in sorted(rows):
+        stamp,label,a,b,d,total=source
         for player,margin,home in ((a,d,True),(b,-d,False)):
             history=teams[player]
             gap=(date.fromisoformat(stamp[:10])-date.fromisoformat(history[-1][0][:10])).days if history else None
-            history.append((stamp,margin,home,gap,(total+margin)/2))
+            history.append((stamp,margin,home,gap,(total+margin)/2,b if home else a,(lines or {}).get(id(source),{})))
     return teams
 
 def record(games):
@@ -50,7 +51,8 @@ def render(site,es):
     if es:names.update(soccer='Fútbol',tennis='Tenis',ncaab='Baloncesto universitario',ncaaf='Fútbol americano universitario')
     lang=t('en','es')
     root=route('',es)
-    hub=t('Sports trends & statistics','Tendencias y estadísticas deportivas')
+    archive=board.read().get('reference',{})
+    hub=t('Sports betting trends & historical results','Tendencias de apuestas deportivas y resultados históricos')
     src=Path('futbol-xg.html' if es else 'nba.html').read_text()
     hdr=site.absolute(src[src.index('<body>'):src.index('<main>')])
     hdr=hdr.replace('<nav>','<nav><a href="/diario.html">Análisis diario</a><a href="/tendencias.html">Tendencias</a>') if es else site.nav(hdr)
@@ -72,7 +74,7 @@ def render(site,es):
         (site.out/path[1:]).write_text(f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Winning4U Picks</title><meta name="description" content="{esc(desc)}">{meta}
 <link rel="canonical" href="{url}">{alt}<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/archive.css"><link rel="stylesheet" href="/trends.css"><style>{site.consent}</style>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/archive.css"><link rel="stylesheet" href="/trends.css"><style>{site.consent}#trends .person details summary{{cursor:pointer;color:var(--lime);padding:12px 0}}#trends .lookup select{{max-width:230px}}#trends .person>summary{{flex-wrap:wrap}}</style>
 <script type="application/ld+json">{ld}</script><script defer src="/analytics.js"></script></head>{hdr}
 <main id="trends"><div class="top"><div>{crumbs}</div>{switch}</div><small>Winning4U / {t('Research','Análisis')}</small>
 <h1>{esc(title)}</h1><p class="lead">{esc(desc)}</p>{body}<p class="sources">{sources}</p></main>
@@ -82,6 +84,17 @@ for(const box of document.querySelectorAll('.lookup')){{
  const fold=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
  input.oninput=()=>{{let n=0;for(const d of entries){{d.hidden=!fold(d.querySelector('b').textContent).includes(fold(input.value));if(!d.hidden)n++}}count.textContent=n+' / '+entries.length}};
  input.hidden=false;
+ const choice=document.createElement('select');
+ const choices={json.dumps(t(['Archive','Last 5','Last 10','Last 20'],['Archivo','Últimos 5','Últimos 10','Últimos 20']))};
+ choices.forEach((label,i)=>choice.add(new Option(label,i)));
+ choice.setAttribute('aria-label',"{t('Form window','Tramo de resultados')}");
+ input.after(choice);
+ for(const d of entries)d.dataset.full=d.querySelector('summary span').textContent;
+ choice.onchange=()=>{{for(const d of entries){{
+ const j=Number(choice.value);
+ const cells=d.querySelectorAll('table')[0].tBodies[0].rows[j-1]?.cells;
+ d.querySelector('summary span').textContent=j?cells[2].textContent+' · N='+cells[1].textContent:d.dataset.full;
+ }}}};
 }}
 function reveal(){{const d=document.getElementById(location.hash.slice(1));if(d?.matches('details.person')){{d.open=true;d.scrollIntoView()}}}}
 addEventListener('hashchange',reveal);reveal();
@@ -100,6 +113,7 @@ addEventListener('hashchange',reveal);reveal();
             text+=chip(t('Avg winning margin','Ventaja al ganar'),avg(g[1] for g in games if g[1]>0))+chip(t('Avg losing margin','Desventaja al perder'),avg(-g[1] for g in games if g[1]<0))
             text+=chip(t('Scoring deviation','Desviación anotadora'),spread(games))+chip(t('Scoring vs league','Anotación vs liga'),num(mean(g[4] for g in games)-baseline))
         text+='</div>'
+        text+=research.panel(games,ten,t,table,metrics,cols,record,es)
         parts=[(t('Archive','Archivo'),games)]
         if not ten:parts+=[(t('Home','Local'),[g for g in games if g[2]]),(t('Away','Visitante'),[g for g in games if not g[2]])]
         parts+=[(t('Same date','Misma fecha'),[g for g in games if g[3]==0]),(t('Next date','Día siguiente'),[g for g in games if g[3]==1]),(t('1–2 days off','1–2 días libres'),[g for g in games if g[3] in (2,3)]),(t('3+ days off','3+ días libres'),[g for g in games if g[3]!=None and g[3]>=4])]
@@ -114,7 +128,7 @@ addEventListener('hashchange',reveal);reveal();
         text=f'<article id="{group}"><h2>{esc(label)}</h2>'
         if checks:text+='<p class="mini">'+t('Last check','Última consulta')+' · '+max(checks)[:16].replace('T',' ')+' UTC</p>'
         if not rows:return text+'<p>'+t('Waiting for collected finals.','A la espera de resultados.')+'</p></article>'
-        teams=collect(rows)
+        teams=collect(rows,lines)
         allgames=[g for items in teams.values() for g in items]
         baseline=mean(g[4] for g in allgames)
         text+='<p class="mini">'+t('Recorded dates','Fechas registradas')+' · '+rows[0][0][:10]+' – '+rows[-1][0][:10]+'</p>'
@@ -151,7 +165,10 @@ addEventListener('hashchange',reveal);reveal();
             else:val=[avg(g[5] for g in grouped),avg(abs(g[4]) for g in grouped),pct(sum(g[4]>0 for g in grouped),len(grouped))]
             values.append([period,len(grouped)]+val)
         text+=table(labels,values)
-        text+='<h3>'+t('Player splits' if ten else 'Team splits','Por jugador' if ten else 'Por equipo')+'</h3><p class="mini">'+t('Select a name for details. Records are wins–losses–ties.','Elige un nombre para ver victorias–derrotas–empates.')+'</p>'
+        if not ten:
+            text+='<h3>'+t('Pregame line coverage','Cobertura de líneas previas')+'</h3>'
+            text+='<div class="chips">'+''.join(chip(title,str(sum(m in lines.get(id(r),{}) for r in rows))+' / '+str(len(rows))) for m,title in [('spreads',t('Spreads','Hándicaps')),('totals',t('Totals','Totales'))])+'</div>'
+        text+='<h3>'+t('Player splits'  if ten else 'Team splits','Por jugador' if ten else 'Por equipo')+'</h3><p class="mini">'+t('Select a name for details. Records are wins–losses–ties.','Elige un nombre para ver victorias–derrotas–empates.')+'</p>'
         hint=t('Search','Buscar')+' · '+esc(label)
         text+=f'<div class="lookup"><input hidden type="search" placeholder="{hint}" aria-label="{hint}"><output aria-live="polite"></output>'
         text+=''.join(person(label,n,g,ten,baseline) for n,g in sorted(teams.items()))
@@ -161,14 +178,17 @@ addEventListener('hashchange',reveal);reveal();
     for k,name in names.items():
         ten=k=='tennis';data=site.load(k)
         rows=sorted(data.get('games',{}).values())
+        lines=research.matched(data.get('games',{}),archive,k,site.leagues[k])
         total+=len(rows)
         labels=list(dict.fromkeys(site.leagues[k].values()))
         path=route(k,es)
         hubitems.append((path,name))
         subtitle=t('Player form and match gaps','Forma y pausas') if ten else t('Home, away and scoring splits','Local, visitante y anotación')
         cards.append(site.tile(path,t(f'{len(rows)} finals',f'{len(rows)} resultados'),name,subtitle))
-        title=t(name+' trends & statistics','Estadísticas y tendencias de '+name)
+        title=t(name+' trends & historical results','Tendencias y resultados históricos de '+name)
         desc=t('Compare player records, schedule gaps and monthly match activity for selected ATP and WTA tournaments.','Compara resultados, pausas y actividad mensual en torneos seleccionados de la ATP y la WTA.') if ten else t(f'Compare {name} home and away records, scoring consistency, winning margins and results by schedule gap.',f'Compara en {name} el desempeño local y visitante, la regularidad anotadora, los márgenes y las pausas entre partidos.')
+        desc=t(f'Explore {name} form across the last 5, 10 and 20 recorded games, streaks and head-to-head results.',f'Consulta la forma en {name} en los últimos 5, 10 y 20 partidos registrados, rachas y duelos directos.')
+        if not ten:desc+=t(' Compare scoring and available pregame lines.',' Compara anotación y líneas previas disponibles.')
         body='<div class="actions">'+link(('/diario.html#' if es else '/daily.html#')+k,t('Daily research','Análisis diario'))+link(site.field(k),t('Matchups','Duelos (EN)'))+link('#method',t('Method','Método'))+'</div>'
         sections=[];items=[]
         for i,l in enumerate(labels):
@@ -177,6 +197,7 @@ addEventListener('hashchange',reveal);reveal();
             sections.append(league(l,[g for g in rows if g[1]==l],ten,group,checks,k))
             items.append((path+'#'+group,l))
         if len(items)>1:body+='<div class="actions">'+''.join(link(p,n) for p,n in items)+'</div>'
+        body+='<p class="mini">'+research.guide(t,ten)+'</p>'
         body+=''.join(sections)
         body+='<article id="method"><h2>'+t('Reading the numbers','Cómo leer las cifras')+'</h2>'
         body+='<p>'+t('Win rates include ties in the denominator. A gap counts empty UTC dates between consecutive recorded starts in this competition. The first appearance has no gap. Missing events, other competitions and time zones can change actual rest. Each participant counts separately.','Las victorias se dividen entre todos los partidos, incluidos los empates. Las pausas cuentan fechas UTC vacías entre inicios registrados en esta competición. Se excluye el primer partido. Los eventos ausentes, otras competiciones y los husos horarios pueden alterar el descanso real. Se cuenta cada participante por separado.')+'</p>'
@@ -184,4 +205,5 @@ addEventListener('hashchange',reveal);reveal();
         body+='<p>'+t('S marks analysis windows, not official seasons. MLB, WNBA and tennis use calendar years. Other competitions use July through June. Periods can be partial. A dash means insufficient data.','S indica períodos de análisis, no temporadas oficiales. MLB, WNBA y tenis usan el año natural. Las otras competiciones abarcan julio a junio. Puede haber períodos incompletos. Una raya indica datos insuficientes.')+'</p></article>'
         save(k,title,desc,body,items,len(rows)>=3)
     intro=t('Explore scoring, home and away splits, results after short turnarounds and month-by-month form. Choose a sport to compare participants within each competition.','Explora anotación, resultados en casa y fuera, pausas cortas y evolución mensual. Elige un deporte para comparar participantes dentro de cada competición.')
-    save('',hub,intro,'<p class="mini">'+t(f'{total} archived finals',f'{total} resultados registrados')+' · '+site.now.replace('T',' ')+' UTC</p><div class="grid">'+''.join(cards)+'</div>',hubitems)
+    intro=t('Compare the last 5, 10 and 20 recorded results, streaks and head-to-head history. Open a sport and select a team or player.','Compara los últimos 5, 10 y 20 resultados registrados, rachas y duelos directos. Abre un deporte y elige un equipo o jugador.')
+    save('',hub,intro,'<p class="mini">'+t(f'{total} archived finals',f'{total} resultados registrados')+' · '+site.now.replace('T',' ')+' UTC</p><p>'+t('Team reports include scoring, home and away splits, and spread and total records where matched lines exist. Coverage rotates.','Los informes de equipos incluyen anotación, local y visitante, hándicaps y totales con líneas disponibles. La cobertura es rotativa.')+'</p><div class="grid">'+''.join(cards)+'</div>',hubitems)
