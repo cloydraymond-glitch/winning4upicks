@@ -52,6 +52,12 @@ def merge(d,key,label,games,now):
 def run():
  secret=os.getenv('ODDS_API_KEY')
  if not secret:raise SystemExit('Set the ODDS_API_KEY repository secret.')
+ import board, calendar
+ state=board.read()
+ today=dt.datetime.now(dt.timezone.utc).date()
+ if state.get('day')==str(today):
+  print('Daily refresh already recorded')
+  return
  remaining=500
  def get(route,**args):
   nonlocal remaining
@@ -64,8 +70,10 @@ def run():
  store={p:load(p) for p in leagues}
  tasks=sorted((store[p].get('checks',{}).get(k,''),p,k,v) for p,m in leagues.items() for k,v in m.items() if k in active)
  errors=[]
- for last,p,k,v in tasks[:8]:
-  if remaining<2:break
+ floor=14*(calendar.monthrange(today.year,today.month)[1]-today.day)
+ # Count even failed attempts against this run.
+ for last,p,k,v in tasks[:4]:
+  if remaining<floor+2:break
   if last and last[:10]==now.date().isoformat():continue
   try:
    games=get(k+'/scores/',daysFrom=3)
@@ -73,5 +81,6 @@ def run():
    write(p,store[p])
    print(k,'updated')
   except Exception:errors.append(k)
+ board.collect(state,store,tasks,now,get,lambda:remaining-floor,errors)
  if errors:raise SystemExit('Check provider coverage for '+', '.join(errors))
 if __name__=='__main__':run()

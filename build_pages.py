@@ -194,6 +194,7 @@ def main():
     for name in ('robots.txt','analytics.js','match.js','compare.js','archive.css','daily.css','trends.css','power.js','power.css','previews.css','previews.js'):
         shutil.copyfile(name,out/name)
     for f in Path('.').glob('*.html'):
+        if f.name=='board-cache.html':continue
         text=f.read_text()
         es=f.stem in ['futbol-xg','tenis-superficies']
         k={'futbol-xg':'soccer','tenis-superficies':'tennis'}.get(f.stem,f.stem)
@@ -230,6 +231,12 @@ def main():
             text=text[:start]+link(previews.hub(es)+'#'+k,'Previas' if es else 'Previews')+link(power.route(k,es),'Clasificaciones' if es else 'Power rankings')+link(trends.route(k,es),'Estadísticas' if es else 'Statistics')+text[start:]
         if es:text=text.replace('<nav>','<nav><a href="/previas.html">Previas</a>',1)
         report.write_text(text)
+    import board
+    for es in (False,True):board.render(sys.modules[__name__],es)
+    for f in out.rglob('*.html'):
+        source=f.read_text()
+        anchor='<a href="/cuotas.html">Cuotas</a>' if 'lang="es"' in source else '<a href="/odds.html">Odds</a>'
+        f.write_text(source.replace('<nav>','<nav>'+anchor,1))
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000
     (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+e(url)+'</loc></url>' for url in sorted(urls))+'</urlset>')
