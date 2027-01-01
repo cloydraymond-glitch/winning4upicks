@@ -1,5 +1,5 @@
 """Build public static pages from the GitHub archive without credentials or network calls."""
-import sys, daily_report, trends, power_rankings as power
+import sys, preview_center as previews, daily_report, trends, power_rankings as power
 import re, json, hashlib, unicodedata, shutil, datetime
 from html import escape as e
 from pathlib import Path
@@ -27,7 +27,7 @@ def team(l,a):return path('profiles',l,a)
 def pair(l,a,b):return path('matchups',l,*sorted((a,b)))
 def link(url,name):return f'<a href="{url}">{e(name)}</a>'
 def nav(s):
-    return s.replace('<nav>','<nav><a href="/daily.html">Daily</a><a href="/trends.html">Trends</a><a href="/power-rankings.html">Rankings</a><a href="/matchups.html">Matchups</a>',1)
+    return s.replace('<nav>','<nav><a href="/daily.html">Daily</a><a href="/previews.html">Previews</a><a href="/trends.html">Trends</a><a href="/power-rankings.html">Rankings</a><a href="/matchups.html">Matchups</a>',1)
 def absolute(s):return re.sub('href="([a-z-]+[.]html)"',r'href="/\1"',s)
 def page(url,title,desc,body,trail,entities=(),index=True):
     if index:urls.add(base+url)
@@ -114,7 +114,8 @@ def build(k,data):
     daily+='<p class="lead">'+link(power.route(k),sport+' power rankings →')+'</p>'
     directory=[]
     def fixture(l,a,b,date):
-        return line(date,link(pair(l,a,b),a+' vs '+b),date[11:]+' UTC')
+        dest=previews.route(sys.modules[__name__],date,l,a,b) if previews.upcoming(sys.modules[__name__],date) else pair(l,a,b)
+        return line(date,link(dest,a+' vs '+b),date[11:]+' UTC')
     def log(l,a):
         rows=by[l,a]
         if not rows:return ''
@@ -157,6 +158,9 @@ def build(k,data):
         if not tennis and games:
             margins=[g[4] if g[2]==a else -g[4] for g in games]
             body+=f'<p>Across these meetings the teams combined for {sum(g[5] for g in games)/len(games):.2f} {unit} per game. Average margin for {e(a)}: {sum(margins)/len(games):+.2f} {unit}.</p>'
+        for date in starts:
+            if previews.upcoming(sys.modules[__name__],date):
+                body+='<p class="lead">'+link(previews.route(sys.modules[__name__],date,l,a,b),'Preview · '+date.replace('T',' ')+' UTC →')+'</p>'
         if starts:body+='<h2>Scheduled starts</h2>'+''.join(line(d,e(l),d[11:]+' UTC') for d in starts)
         if games:
             body+='<h2>Meetings</h2><p>Results from '+e(a)+'’s perspective, newest first.</p>'+''.join(line(g[0],e(l),final(g,a)) for g in games[:20])
@@ -187,14 +191,14 @@ def main():
     if out.exists():shutil.rmtree(out)
     out.mkdir()
     shutil.copytree('assets',out/'assets')
-    for name in ('robots.txt','analytics.js','match.js','compare.js','archive.css','daily.css','trends.css','power.js','power.css'):
+    for name in ('robots.txt','analytics.js','match.js','compare.js','archive.css','daily.css','trends.css','power.js','power.css','previews.css','previews.js'):
         shutil.copyfile(name,out/name)
     for f in Path('.').glob('*.html'):
         text=f.read_text()
         es=f.stem in ['futbol-xg','tenis-superficies']
         k={'futbol-xg':'soccer','tenis-superficies':'tennis'}.get(f.stem,f.stem)
         if not es:text=nav(text).replace('</head>','<style>nav{flex-wrap:wrap}</style></head>')
-        if es:text=text.replace('<nav>','<nav><a href="/diario.html">Análisis diario</a><a href="/tendencias.html">Tendencias</a><a href="/clasificaciones.html">Clasificaciones</a>',1)
+        if es:text=text.replace('<nav>','<nav><a href="/diario.html">Análisis diario</a><a href="/previas.html">Previas</a><a href="/tendencias.html">Tendencias</a><a href="/clasificaciones.html">Clasificaciones</a>',1)
         if k in sports:
             daily_link=link(('/diario.html#' if es else '/daily.html#')+k,'Informe diario' if es else 'Daily form & results')
             text=text.replace('</h1>','</h1><p>'+daily_link+'</p>',1)
@@ -208,6 +212,7 @@ def main():
     page(root,'Sports matchups, team records and player form','Compare team and player results, form and head-to-head records across eight sports categories.',body,[])
     for es in (False,True):daily_report.render(sys.modules[__name__],es)
     for es in (False,True):
+        previews.build(sys.modules[__name__],es)
         power.render(sys.modules[__name__],es)
         trends.render(sys.modules[__name__],es)
         for key in ['',*sports]:
@@ -222,7 +227,8 @@ def main():
         for k in sports:
             lead='<article id="'+k+'">'
             start=text.index('<div class="tools">',text.index(lead))+len('<div class="tools">')
-            text=text[:start]+link(power.route(k,es),'Clasificaciones' if es else 'Power rankings')+link(trends.route(k,es),'Estadísticas' if es else 'Statistics')+text[start:]
+            text=text[:start]+link(previews.hub(es)+'#'+k,'Previas' if es else 'Previews')+link(power.route(k,es),'Clasificaciones' if es else 'Power rankings')+link(trends.route(k,es),'Estadísticas' if es else 'Statistics')+text[start:]
+        if es:text=text.replace('<nav>','<nav><a href="/previas.html">Previas</a>',1)
         report.write_text(text)
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000
