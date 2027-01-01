@@ -194,7 +194,7 @@ def main():
     for name in ('robots.txt','analytics.js','match.js','compare.js','archive.css','daily.css','trends.css','power.js','power.css','previews.css','previews.js'):
         shutil.copyfile(name,out/name)
     for f in Path('.').glob('*.html'):
-        if f.name=='board-cache.html':continue
+        if f.name in ('board-cache.html','briefing-origin.html'):continue
         text=f.read_text()
         es=f.stem in ['futbol-xg','tenis-superficies']
         k={'futbol-xg':'soccer','tenis-superficies':'tennis'}.get(f.stem,f.stem)
@@ -243,6 +243,8 @@ def main():
     analyzer.render(sys.modules[__name__])
     import briefing
     briefing.render(sys.modules[__name__])
+    import editions
+    editions.render(sys.modules[__name__])
     for f in out.rglob('*.html'):
         source=f.read_text()
         anchor='<a href="/cuotas.html">Cuotas</a>' if 'lang="es"' in source else '<a href="/odds.html">Odds</a>'

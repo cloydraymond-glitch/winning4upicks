@@ -83,4 +83,9 @@ def run():
   except Exception:errors.append(k)
  board.collect(state,store,tasks,now,get,lambda:remaining-floor,errors)
  if errors:raise SystemExit('Check provider coverage for '+', '.join(errors))
-if __name__=='__main__':run()
+if __name__=='__main__':
+ import editions,build_pages
+ editions.capture(build_pages)
+ run()
+ build_pages.now=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M')
+ editions.capture(build_pages)
