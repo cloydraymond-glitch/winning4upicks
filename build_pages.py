@@ -237,11 +237,14 @@ def main():
     education.render(sys.modules[__name__])
     import glossary
     glossary.render(sys.modules[__name__])
+    import calculators
+    calculators.render(sys.modules[__name__])
     for f in out.rglob('*.html'):
         source=f.read_text()
         anchor='<a href="/cuotas.html">Cuotas</a>' if 'lang="es"' in source else '<a href="/odds.html">Odds</a>'
         anchor += '<a href="/aprender.html">Aprender</a>' if 'lang="es"' in source else '<a href="/learn.html">Learn</a>'
         anchor += '<a href="/glosario.html">Glosario</a>' if 'lang="es"' in source else '<a href="/glossary.html">Glossary</a>'
+        anchor += '<a href="/calculadoras.html">Calculadoras</a>' if 'lang="es"' in source else '<a href="/calculators.html">Calculators</a>'
         f.write_text(source.replace('<nav>','<nav>'+anchor,1))
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000
