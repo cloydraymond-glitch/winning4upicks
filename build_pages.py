@@ -130,18 +130,6 @@ def build(k,data):
         rec=record([result(d) for d,g in rows])
         status=f'{games} finals · {rec}' if games else 'Scheduled only'
         directory.append(tile(dest,l,a,status))
-        desc=f'{a} in {l}. '
-        if games:
-            desc+=f'Across {games} archived {"finals" if games!=1 else "final"}, the record is {rec} (wins–losses–ties). Latest result on {rows[0][1][0][:10]} UTC: {final(rows[0][1],a)} against '+(rows[0][1][3] if a==rows[0][1][2] else rows[0][1][2])+'.'
-        else:desc+='The first recorded result is still pending.'
-        body=heading(l+' / '+('Player' if tennis else 'Team'),a,desc)+panel(a,rows,unit)
-        if schedule[l,a]:
-            body+='<h2>Scheduled meetings</h2>'+''.join(fixture(l,a,b,date) for date,b in sorted(schedule[l,a])[:10])
-        if games:body+='<h2>Recent results</h2>'+log(l,a)
-        body+='<p class="lead">'+link('/'+k+'.html#match','Compare '+noun+' in '+sport)+'</p>'
-        if games:body+='<p class="lead">'+link(trends.route(k)+'#'+trends.anchor(l,a),'View splits and statistics →')+'</p>'
-        body+=daily
-        page(dest,f'{a} | {l} form and results',desc,body,trail,[('Person' if tennis else 'SportsTeam',a)],games>=2)
     recent=[]
     for l,a,b in sorted(pairs):
         games=meetings[l,a,b]
@@ -247,18 +235,21 @@ def main():
     editions.render(sys.modules[__name__])
     import faq
     faq.render(sys.modules[__name__])
+    import team_center
+    team_center.render(sys.modules[__name__])
     import seasons
     seasons.render(sys.modules[__name__])
     for f in out.rglob('*.html'):
         source=f.read_text()
-        anchor='<a href="/cuotas.html">Cuotas</a>' if 'lang="es"' in source else '<a href="/odds.html">Odds</a>'
-        anchor += '<a href="/aprender.html">Aprender</a>' if 'lang="es"' in source else '<a href="/learn.html">Learn</a>'
-        anchor += '<a href="/glosario.html">Glosario</a>' if 'lang="es"' in source else '<a href="/glossary.html">Glossary</a>'
-        anchor += '<a href="/calculadoras.html">Calculadoras</a>' if 'lang="es"' in source else '<a href="/calculators.html">Calculators</a>'
-        anchor += '<a href="/comparador.html">Comparar</a>' if 'lang="es"' in source else '<a href="/analyzer.html">Compare</a>'
-        anchor = ('<a href="/resumen.html">Resumen</a>' if 'lang="es"' in source else '<a href="/briefing.html">Briefing</a>') + anchor
-        anchor += '<a href="/preguntas-frecuentes.html">Preguntas</a>' if 'lang="es"' in source else '<a href="/faq.html">FAQ</a>'
-        anchor += '<a href="/temporadas.html">Temporadas</a>' if 'lang="es"' in source else '<a href="/seasons.html">Seasons</a>'
+        anchor='<a href="/cuotas.html">Cuotas</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/odds.html">Odds</a>'
+        anchor += '<a href="/aprender.html">Aprender</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/learn.html">Learn</a>'
+        anchor += '<a href="/glosario.html">Glosario</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/glossary.html">Glossary</a>'
+        anchor += '<a href="/calculadoras.html">Calculadoras</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/calculators.html">Calculators</a>'
+        anchor += '<a href="/comparador.html">Comparar</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/analyzer.html">Compare</a>'
+        anchor = ('<a href="/resumen.html">Resumen</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/briefing.html">Briefing</a>') + anchor
+        anchor += '<a href="/preguntas-frecuentes.html">Preguntas</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/faq.html">FAQ</a>'
+        anchor += '<a href="/temporadas.html">Temporadas</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/seasons.html">Seasons</a>'
+        anchor += '<a href="/equipos.html">Equipos</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/teams.html">Teams</a>'
         f.write_text(source.replace('<nav>','<nav>'+anchor,1))
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000
