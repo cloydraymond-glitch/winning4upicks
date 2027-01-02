@@ -46,8 +46,11 @@ def merge(d,key,label,games,now):
   if not all(str(scores.get(n)).isdigit() for n in [a,b]):continue
   x,y=int(scores[a]),int(scores[b])
   if label in ('ATP','WTA') and x==y:continue
-  rows[hashlib.sha256(g['id'].encode()).hexdigest()[:20]]=[g['commence_time'][:16],label,a,b,x-y,x+y]
+  uid=hashlib.sha256(g['id'].encode()).hexdigest()[:20]
+  if label in ('ATP','WTA'):d.setdefault('tournaments',{})[uid]=key
+  rows[uid]=[g['commence_time'][:16],label,a,b,x-y,x+y]
  d['games']={i:v for i,v in rows.items() if v[0][:10]>=(now.date()-dt.timedelta(days=730)).isoformat()}
+ if 'tournaments' in d:d['tournaments']={i:v for i,v in d['tournaments'].items() if i in d['games']}
  d.setdefault('checks',{})[key]=now.isoformat(timespec='minutes')
 def run():
  secret=os.getenv('ODDS_API_KEY')

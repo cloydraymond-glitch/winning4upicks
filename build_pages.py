@@ -247,6 +247,8 @@ def main():
     editions.render(sys.modules[__name__])
     import faq
     faq.render(sys.modules[__name__])
+    import seasons
+    seasons.render(sys.modules[__name__])
     for f in out.rglob('*.html'):
         source=f.read_text()
         anchor='<a href="/cuotas.html">Cuotas</a>' if 'lang="es"' in source else '<a href="/odds.html">Odds</a>'
@@ -256,6 +258,7 @@ def main():
         anchor += '<a href="/comparador.html">Comparar</a>' if 'lang="es"' in source else '<a href="/analyzer.html">Compare</a>'
         anchor = ('<a href="/resumen.html">Resumen</a>' if 'lang="es"' in source else '<a href="/briefing.html">Briefing</a>') + anchor
         anchor += '<a href="/preguntas-frecuentes.html">Preguntas</a>' if 'lang="es"' in source else '<a href="/faq.html">FAQ</a>'
+        anchor += '<a href="/temporadas.html">Temporadas</a>' if 'lang="es"' in source else '<a href="/seasons.html">Seasons</a>'
         f.write_text(source.replace('<nav>','<nav>'+anchor,1))
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000
