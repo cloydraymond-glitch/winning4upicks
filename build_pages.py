@@ -235,6 +235,8 @@ def main():
     editions.render(sys.modules[__name__])
     import faq
     faq.render(sys.modules[__name__])
+    import movement
+    movement.render(sys.modules[__name__])
     import team_center
     team_center.render(sys.modules[__name__])
     import seasons
@@ -250,6 +252,7 @@ def main():
         anchor += '<a href="/preguntas-frecuentes.html">Preguntas</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/faq.html">FAQ</a>'
         anchor += '<a href="/temporadas.html">Temporadas</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/seasons.html">Seasons</a>'
         anchor += '<a href="/equipos.html">Equipos</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/teams.html">Teams</a>'
+        anchor += '<a href="/movimientos.html">Movimientos</a>' if 'lang="es"' in source.split('<head',1)[0] else '<a href="/line-movement.html">Line movement</a>'
         f.write_text(source.replace('<nav>','<nav>'+anchor,1))
     urls.update(el.text for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'))
     assert len(urls)<50000

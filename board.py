@@ -11,6 +11,8 @@ def read():
 def collect(state,store,tasks,now,get,available,errors):
     import history
     history.capture(state,now)
+    import movement
+    movement.capture(state,now)
     checks=state.setdefault('checked',{})
     events=state.setdefault('events',{})
     stamp=now.strftime('%Y-%m-%dT%H:%M')
@@ -20,6 +22,15 @@ def collect(state,store,tasks,now,get,available,errors):
         fixtures=store[p].get('fixtures',{}).get(k,[])
         return (checks.get(k,'')>=(now-dt.timedelta(days=7)).isoformat()[:16],not any(stamp<g[0]<stop[:16] for g in fixtures),checks.get(k,''),k)
     chosen=[]
+    # Revisit a recent board on alternating days within the same two requests.
+    if now.date().toordinal()%2==0:
+        yesterday=(now.date()-dt.timedelta(days=1)).isoformat()
+        counts=defaultdict(int)
+        for event in events.values():
+            if event['start']>stamp and event['seen'][:10]==yesterday:
+                counts[event['key']]+=1
+        eligible=[r for r in tasks if counts[r[2]]]
+        if eligible:chosen.append(max(eligible,key=lambda r:counts[r[2]]))
     for row in sorted(tasks,key=priority):
         if row[1] not in [x[1] for x in chosen]:chosen.append(row)
     for _,p,k,label in (chosen+[x for x in sorted(tasks,key=priority) if x not in chosen])[:2]:
@@ -53,6 +64,7 @@ def collect(state,store,tasks,now,get,available,errors):
         except Exception:errors.append(k+' odds')
     state['events']={i:v for i,v in events.items() if v['start']>stamp}
     history.capture(state,now)
+    movement.capture(state,now)
     state['day']=stamp[:10]
     cache.write_text(json.dumps(state,ensure_ascii=True).replace('<',r'\u003c'))
 
